@@ -21,6 +21,14 @@
 - Nada pisca mais de 3 vezes por segundo. Trilha original. Nunca colocar senha, chave ou dado pessoal aqui: o repositório é público.
 - Português do Brasil.
 
+## Estilo de referência (pedido do Gustavo em 27/12/2026, à noite)
+Ele gosta do estilo dos canais de lista e comparativo de celular: aparelho em cenário de casa, um produto por vez, ritmo rápido. O que seguir:
+- Cenários claros e variados (mesa de madeira com teclado e planta, poltrona, parede colorida, janela), e não só o fundo escuro. Trocar de plano a cada 3 ou 4 segundos: aberto, detalhe, de lado.
+- Etiqueta pequena com o nome do produto no canto de baixo, à direita, enquanto se fala dele. Com aparelho genérico na imagem, manter o selo "Imagens ilustrativas".
+- Vídeo do YouTube dividido por produto ou por pergunta, com um "para quem é" e um "para quem não é" em cada parte. Pode passar de 1 minuto quando houver fatos no roteiro.
+- Se existir gravação própria do Gustavo em `filmagens/<id>/`, usar no lugar das imagens geradas.
+- Nunca usar trecho ou foto de outro canal, nem imagem de fabricante ou loja sem autorização escrita ou regra publicada que permita. Estar no site oficial não libera o uso. Não copiar roteiro, título, capa ou marca de outro canal.
+
 ## Estilo visual (pedido do Gustavo em 27/12/2026): realista
 - Padrão: imagem com cara de foto de estúdio, como em unboxing e comparativo. Base em `producao/realista/`: `cena.py` (Blender, `pip install bpy`, motor Cycles) gera as fotos, uma por cena; `ed.js` e `edcap.py` fazem movimento, fichas, legenda e montagem; `voz.py` e `som.py` como antes.
 - Renderizar de 5 a 7 fotos em 1188 x 2112 com 28 amostras (cerca de 3 minutos cada, em segundo plano) e testar antes em 540 x 960 com 12 amostras. Objeto que se mexe (tampa, peça) sai em foto separada com fundo transparente.
