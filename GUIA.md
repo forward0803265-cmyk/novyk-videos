@@ -7,6 +7,13 @@
 - Nada pisca mais de 3 vezes por segundo. Trilha original. Nunca colocar senha, chave ou dado pessoal aqui: o repositório é público.
 - Português do Brasil.
 
+## Estilo visual (pedido do Gustavo em 27/12/2026): realista
+- Padrão: imagem com cara de foto de estúdio, como em unboxing e comparativo. Base em `producao/realista/`: `cena.py` (Blender, `pip install bpy`, motor Cycles) gera as fotos, uma por cena; `ed.js` e `edcap.py` fazem movimento, fichas, legenda e montagem; `voz.py` e `som.py` como antes.
+- Renderizar de 5 a 7 fotos em 1188 x 2112 com 28 amostras (cerca de 3 minutos cada, em segundo plano) e testar antes em 540 x 960 com 12 amostras. Objeto que se mexe (tampa, peça) sai em foto separada com fundo transparente.
+- Selo "Imagens ilustrativas" no lugar de "Animação ilustrativa". Aparelhos sempre genéricos. O nome do modelo só aparece em texto, com dados da ficha oficial, e o vídeo diz que não testamos.
+- Nunca apresentar como unboxing real, teste ou opinião de uso.
+- O robô continua como opção em vídeos de tira-dúvida.
+
 ## Passo a passo
 1. Clonar o repositório e ler `fila.json`. O próximo vídeo é o primeiro roteiro de `roteiros/` cujo id ainda não está na fila.
 2. Ferramentas: `pip install kokoro-onnx soundfile scipy pillow`; `npm i three@0.188 esbuild`; modelos de voz `kokoro-v1.0.onnx` e `voices-v1.0.bin` em github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/. Fonte Poppins do sistema. Trabalhar fora do repositório e copiar no fim.
