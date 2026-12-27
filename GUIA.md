@@ -1,4 +1,17 @@
-# Como produzir o vídeo da semana
+# Como produzir os vídeos (4 por semana)
+
+## Regras de 27/12/2026 (valem acima do resto deste guia)
+- Quatro vídeos por semana: terça, quinta, sexta e domingo, às 11h de Fortaleza (14:00 UTC). Um por execução.
+- O próximo vídeo é o primeiro de `roteiros/ordem.json` cujo id não aparece em `fila.json` (nem com final `-reels`).
+- Cada vídeo sai em dois formatos, com a mesma narração:
+  1. YouTube: deitado, 1920 x 1080, item com o mesmo id, formato "regularVideo", canais ["youtube"]. Assim os links da descrição podem ser clicados (em Shorts, não).
+  2. Reels: em pé, 1080 x 1920, id com final `-reels`, formato "short", canais ["instagram"]. Na legenda não vai link: escrever "link na bio".
+- Descrição do YouTube, sempre nesta ordem: duas ou três frases do assunto; "Guia completo no site: " + artigo; o texto de `bloco_links` da ordem.json, copiado sem mudar nada (Amazon, Mercado Livre e aviso de comissão); "Site: https://novyk.com.br/"; "Imagens ilustrativas e narração feitas com ajuda de inteligência artificial."; três a cinco hashtags.
+- Nunca trocar nem inventar link de afiliado. Não dizer preço.
+- Antes do push, rodar `python3 conferir.py`: só enviar se responder ok.
+- Cada vídeo precisa ser melhor que o anterior: seguir `MELHORIAS.md`.
+- Deitado: `cena.py` com o sexto argumento `L` (2016 x 1134, 26 amostras) deixa os objetos à esquerda e o lado direito livre para as fichas; `edl.js` e `edlcap.py` montam. Em pé: `cena.py` sem o `L`, `ed.js` e `edcap.py`. Testar as fotos em 640 x 360 e olhar uma folha de quadros antes do render final.
+- Nenhuma ficha pode cobrir a parte do objeto de que a fala trata.
 
 ## Regras (valem sempre)
 - Fatos só do roteiro em `roteiros/`. Não inventar número, teste, opinião, preço ou resultado. Nada de caso de atendimento.

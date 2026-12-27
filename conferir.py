@@ -1,0 +1,23 @@
+"""Confere fila.json antes do push: python3 conferir.py. Sai com erro se faltar algo."""
+import json,re,os,sys,datetime
+E=[];F=json.load(open('fila.json'));ids=set()
+for v in F:
+    i=v.get('id','?')
+    if not re.fullmatch(r'[a-z0-9-]{3,80}',i) or i in ids:E.append(i+': id invalido ou repetido')
+    ids.add(i)
+    if not re.fullmatch(r'videos/[a-z0-9-]+\.mp4',v['arquivo']) or not os.path.exists(v['arquivo']):E.append(i+': arquivo nao existe')
+    elif os.path.getsize(v['arquivo'])>90e6:E.append(i+': arquivo grande demais')
+    if v['formato'] not in('short','regularVideo'):E.append(i+': formato')
+    if len(v['titulo'])>100:E.append(i+': titulo longo')
+    datetime.datetime.strptime(v['quando'],'%Y-%m-%dT%H:%M:%SZ')
+    d=v.get('descricao','')
+    if 'youtube' in v['canais'] and not i.startswith('001-'):
+        if v['formato']!='regularVideo':E.append(i+': no YouTube o formato e regularVideo (deitado)')
+        if not re.search(r'amazon\.com\.br/\S*tag=hostinger00ae-20|link\.amazon/',d):E.append(i+': falta link de afiliado da Amazon')
+        if 'meli.la/' not in d:E.append(i+': falta link de afiliado do Mercado Livre')
+        if 'https://novyk.com.br/' not in d:E.append(i+': falta link do site')
+        if 'comiss' not in d:E.append(i+': falta o aviso de comissao')
+        if len(d)>4500:E.append(i+': descricao longa')
+        if '<' in d or '>' in d:E.append(i+': descricao com sinal proibido')
+    if 'instagram' in v['canais'] and len(v.get('legenda_reels',''))>2100:E.append(i+': legenda longa')
+print('\n'.join(E) or f'ok: {len(F)} itens');sys.exit(bool(E))

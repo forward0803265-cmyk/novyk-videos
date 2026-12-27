@@ -1,6 +1,6 @@
 import bpy,math,sys,random
 from mathutils import Vector
-OUT,W,H,SPP=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);SHOT=sys.argv[5]
+OUT,W,H,SPP=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);SHOT=sys.argv[5];L=len(sys.argv)>6
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S=bpy.context.scene;S.render.engine='CYCLES';c=S.cycles;c.samples=SPP;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=6;c.use_adaptive_sampling=True;c.adaptive_threshold=.04;c.caustics_reflective=False;c.caustics_refractive=False
 S.render.resolution_x=W;S.render.resolution_y=H;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.render.image_settings.file_format='PNG'
@@ -66,6 +66,7 @@ def luz(loc,alvo,size,e,col=(1,1,1),sy=None):
     d=bpy.data.lights.new('a','AREA');d.shape='RECTANGLE';d.size=size;d.size_y=sy or size;d.energy=e;d.color=col;o=bpy.data.objects.new('a',d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(alvo)-Vector(loc)).to_track_quat('-Z','Y').to_euler();return o
 def camera(loc,alvo,lens=60,f=4,foco=None):
     d=bpy.data.cameras.new('c');d.lens=lens;d.sensor_fit='VERTICAL';d.sensor_height=36;o=bpy.data.objects.new('c',d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(alvo)-Vector(loc)).to_track_quat('-Z','Y').to_euler();S.camera=o
+    if L:d.lens=lens*{'caixa':1.4,'tampa':1.4,'dupla':1.6,'perto':1.02,'cameras':1.42,'carga':1.25}[SHOT];d.shift_x=.25;d.shift_y=0
     d.dof.use_dof=True;d.dof.aperture_fstop=f;d.dof.focus_distance=(Vector(foco or alvo)-Vector(loc)).length
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(.02,.035,.09,1);bg.inputs[1].default_value=.7
 # mesa e fundo
