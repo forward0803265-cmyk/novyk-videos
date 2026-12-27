@@ -20,4 +20,7 @@ for v in F:
         if len(d)>4500:E.append(i+': descricao longa')
         if '<' in d or '>' in d:E.append(i+': descricao com sinal proibido')
     if 'instagram' in v['canais'] and len(v.get('legenda_reels',''))>2100:E.append(i+': legenda longa')
+Y=[v['quando'][:10] for v in F if 'youtube' in v['canais']]
+for d in set(Y):
+    if Y.count(d)>1:E.append(d+': mais de um video no YouTube no mesmo dia (o Buffer aceita um)')
 print('\n'.join(E) or f'ok: {len(F)} itens');sys.exit(bool(E))

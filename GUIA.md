@@ -7,6 +7,7 @@
   1. YouTube: deitado, 1920 x 1080, item com o mesmo id, formato "regularVideo", canais ["youtube"]. Assim os links da descrição podem ser clicados (em Shorts, não).
   2. Reels: em pé, 1080 x 1920, id com final `-reels`, formato "short", canais ["instagram"]. Na legenda não vai link: escrever "link na bio".
 - Descrição do YouTube, sempre nesta ordem: duas ou três frases do assunto; "Guia completo no site: " + artigo; o texto de `bloco_links` da ordem.json, copiado sem mudar nada (Amazon, Mercado Livre e aviso de comissão); "Site: https://novyk.com.br/"; "Imagens ilustrativas e narração feitas com ajuda de inteligência artificial."; três a cinco hashtags.
+- YouTube pelo Buffer: no máximo um vídeo por dia.
 - Nunca trocar nem inventar link de afiliado. Não dizer preço.
 - Antes do push, rodar `python3 conferir.py`: só enviar se responder ok.
 - Cada vídeo precisa ser melhor que o anterior: seguir `MELHORIAS.md`.
