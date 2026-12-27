@@ -1,0 +1,21 @@
+# Como produzir o vídeo da semana
+
+## Regras (valem sempre)
+- Fatos só do roteiro em `roteiros/`. Não inventar número, teste, opinião, preço ou resultado. Nada de caso de atendimento.
+- Aparelhos genéricos: sem marca, logotipo nem cópia do desenho de um produto real. Apresentador: o robô da NOVYK que já está em `producao/film_v.js`.
+- Selo "Animação ilustrativa" na tela o tempo todo. Na descrição: "Animação ilustrativa, feita com ajuda de inteligência artificial."
+- Nada pisca mais de 3 vezes por segundo. Trilha original. Nunca colocar senha, chave ou dado pessoal aqui: o repositório é público.
+- Português do Brasil.
+
+## Passo a passo
+1. Clonar o repositório e ler `fila.json`. O próximo vídeo é o primeiro roteiro de `roteiros/` cujo id ainda não está na fila.
+2. Ferramentas: `pip install kokoro-onnx soundfile scipy pillow`; `npm i three@0.188 esbuild`; modelos de voz `kokoro-v1.0.onnx` e `voices-v1.0.bin` em github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/. Fonte Poppins do sistema. Trabalhar fora do repositório e copiar no fim.
+3. `falas.json`: 8 a 10 falas `[texto da legenda, texto para a voz]`. Na voz, escrever como se fala: Wi-Fi = "uai fai", TV = "tevê", novyk.com.br = "nóvic, ponto com, ponto bê érre". Rodar `voz.py` (voz pf_dora) e `som.py` (trilha, mixagem e `legenda.srt`; o número de falas e a pausa do fim estão fixos em 10 falas).
+4. Cena: partir de `film_v.js` (1080 x 1920, 30 quadros). Manter materiais, luz, robô, cartões, legenda na tela e tempos vindos de `dur.json`; criar objetos e cenas próprios do assunto. `cues.json` sai da legenda. Montar com esbuild em `out_v.js`.
+5. Conferir quadros com `capv.py` (um por cena, em folha única) e corrigir antes do render: nada cortado, coberto ou ilegível; título até y 400 e legenda perto de y 1500.
+6. Render com `rendv.py`, em dois processos em segundo plano (cerca de 12 a 15 minutos). Juntar com concat, áudio com `loudnorm=I=-14:TP=-1.5`. Conferir duração de 40 a 90 segundos, 1080x1920, áudio presente e uma folha de quadros do arquivo final.
+7. Salvar em `videos/<id>.mp4` (menos de 90 MB) e os arquivos da cena em `producao/<id>/`.
+8. Acrescentar em `fila.json`, sem mexer nos itens antigos: id, arquivo, formato "short", titulo (até 90 caracteres), descricao (com o link do artigo), legenda_reels, capa_ms, canais ["youtube","instagram"], quando (UTC). Validar o JSON, fazer commit e push na main.
+
+O site lê a fila de hora em hora e manda ao Buffer o que vence nas próximas 24 horas. Situação: WordPress, Fila do Instagram, Vídeos.
+Para cancelar um vídeo antes de sair, tirar o item da fila mais de 24 horas antes da data.

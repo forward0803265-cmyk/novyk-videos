@@ -1,0 +1,75 @@
+1
+00:00:00,500 --> 00:00:03,378
+A internet é boa, mas o Wi-Fi não chega no quarto?
+
+2
+00:00:03,378 --> 00:00:05,680
+O problema pode ser o lugar do roteador.
+
+3
+00:00:06,530 --> 00:00:08,838
+O roteador espalha o sinal para os lados,
+
+4
+00:00:08,838 --> 00:00:11,372
+mais ou menos como uma lâmpada espalha a luz.
+
+5
+00:00:12,222 --> 00:00:13,891
+No canto da casa, junto à rua,
+
+6
+00:00:13,891 --> 00:00:16,172
+boa parte desse sinal vai para o vizinho.
+
+7
+00:00:16,172 --> 00:00:18,064
+E o quarto do outro lado fica sem.
+
+8
+00:00:18,914 --> 00:00:20,789
+Dentro do armário também é ruim.
+
+9
+00:00:20,789 --> 00:00:23,134
+O móvel fechado abafa o sinal e o calor.
+
+10
+00:00:23,984 --> 00:00:26,480
+Atrás da TV, o metal do painel atrapalha.
+
+11
+00:00:27,330 --> 00:00:29,799
+E no chão, parte do sinal se perde no piso.
+
+12
+00:00:30,649 --> 00:00:32,219
+Então, qual é o lugar certo?
+
+13
+00:00:32,219 --> 00:00:35,471
+No centro da casa, no alto, e à vista, sem nada na frente.
+
+14
+00:00:36,321 --> 00:00:39,277
+Assim, o sinal se divide melhor entre os cômodos.
+
+15
+00:00:40,127 --> 00:00:40,932
+Faça o teste.
+
+16
+00:00:40,932 --> 00:00:44,274
+Meça a velocidade no quarto, mude o roteador de lugar,
+
+17
+00:00:44,274 --> 00:00:46,440
+espere três minutos e meça de novo.
+
+18
+00:00:47,290 --> 00:00:49,762
+Se o quarto melhorou, achou o lugar.
+
+19
+00:00:49,762 --> 00:00:52,303
+O guia completo está em novyk.com.br.
