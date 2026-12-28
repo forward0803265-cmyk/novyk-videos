@@ -11,7 +11,9 @@ for v in F:
     if len(v['titulo'])>100:E.append(i+': titulo longo')
     datetime.datetime.strptime(v['quando'],'%Y-%m-%dT%H:%M:%SZ')
     d=v.get('descricao','')
-    if 'youtube' in v['canais'] and not i.startswith('001-'):
+    if 'youtube' in v['canais'] and i.startswith('tk-'):
+        if v['formato']!='short' or 'https://novyk.com.br/' not in d:E.append(i+': Shorts de curiosidade precisa ser short e ter o link do site')
+    elif 'youtube' in v['canais'] and not i.startswith('001-'):
         if v['formato']!='regularVideo':E.append(i+': no YouTube o formato e regularVideo (deitado)')
         if not re.search(r'amazon\.com\.br/\S*tag=hostinger00ae-20|link\.amazon/',d):E.append(i+': falta link de afiliado da Amazon')
         if 'meli.la/' not in d:E.append(i+': falta link de afiliado do Mercado Livre')
@@ -19,6 +21,7 @@ for v in F:
         if 'comiss' not in d:E.append(i+': falta o aviso de comissao')
         if len(d)>4500:E.append(i+': descricao longa')
         if '<' in d or '>' in d:E.append(i+': descricao com sinal proibido')
+    if 'tiktok' in v['canais'] and len(v.get('legenda_tiktok') or v.get('legenda_reels',''))>2100:E.append(i+': legenda do TikTok longa')
     if 'instagram' in v['canais'] and len(v.get('legenda_reels',''))>2100:E.append(i+': legenda longa')
 Y=[v['quando'][:10] for v in F if 'youtube' in v['canais']]
 for d in set(Y):

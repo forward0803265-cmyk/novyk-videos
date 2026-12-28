@@ -19,7 +19,7 @@ function nvv_fila() {
 	} ) );
 }
 
-/** Acha os canais do YouTube e do Instagram no Buffer. */
+/** Acha os canais do YouTube, do Instagram e do TikTok no Buffer. */
 function nvv_canais() {
 	$d = nvig_api( '{ account { organizations { id } } }' );
 	if ( is_wp_error( $d ) ) {
@@ -32,11 +32,11 @@ function nvv_canais() {
 		}
 		$s = array( 'org' => $o['id'] );
 		foreach ( (array) ( $c['channels'] ?? array() ) as $k ) {
-			if ( in_array( $k['service'], array( 'youtube', 'instagram' ), true ) ) {
+			if ( in_array( $k['service'], array( 'youtube', 'instagram', 'tiktok' ), true ) ) {
 				$s[ $k['service'] ] = $k['id'];
 			}
 		}
-		if ( isset( $s['youtube'] ) || isset( $s['instagram'] ) ) {
+		if ( isset( $s['youtube'] ) || isset( $s['instagram'] ) || isset( $s['tiktok'] ) ) {
 			return $s;
 		}
 	}
@@ -84,6 +84,9 @@ function nvv_postar( $v, $servico, $canal, $asset ) {
 		$tipo  = 'regularVideo' === ( $v['formato'] ?? '' ) ? 'regularVideo' : 'short';
 		$meta  = 'youtube: { title: ' . nvig_s( mb_substr( $v['titulo'], 0, 100 ) ) . ', type: ' . $tipo
 			. ', categoryId: "28", privacy: public, madeForKids: false, isAiGenerated: true }';
+	} elseif ( 'tiktok' === $servico ) {
+		$texto = (string) ( $v['legenda_tiktok'] ?? $v['legenda_reels'] ?? $v['titulo'] );
+		$meta  = 'tiktok: { isAiGenerated: true, isBrandOrganic: true }';
 	} else {
 		$texto = (string) ( $v['legenda_reels'] ?? $v['titulo'] );
 		$meta  = 'instagram: { type: reel, shouldShareToFeed: true, isAiGenerated: true }';
@@ -123,7 +126,7 @@ function nvv_rodar() {
 			continue;
 		}
 		$asset = '';
-		foreach ( array( 'youtube', 'instagram' ) as $s ) {
+		foreach ( array( 'youtube', 'instagram', 'tiktok' ) as $s ) {
 			$e = $est[ $v['id'] ][ $s ] ?? array( 'tent' => 0 );
 			if ( ! empty( $e['post'] ) || $e['tent'] >= 3 || ! in_array( $s, (array) ( $v['canais'] ?? array( 'youtube', 'instagram' ) ), true ) ) {
 				continue;
@@ -132,6 +135,11 @@ function nvv_rodar() {
 			if ( is_wp_error( $can ) ) {
 				update_option( 'nvv_erro', $can->get_error_message(), false );
 				break 2;
+			}
+			if ( empty( $can[ $s ] ) ) { // Canal ainda não ligado: avisa e tenta de novo na próxima hora, sem gastar tentativa.
+				$e['erro']               = 'Canal não ligado no Buffer.';
+				$est[ $v['id'] ][ $s ] = $e;
+				continue;
 			}
 			++$e['tent'];
 			$est[ $v['id'] ][ $s ] = $e; // Conta a tentativa antes, para nunca repetir sem limite.
@@ -187,14 +195,18 @@ function nvv_tela() {
 	}
 	$fila = nvv_fila();
 	$est  = (array) get_option( 'nvv_estado', array() );
-	echo '<div class="wrap"><h1>Vídeos da NOVYK</h1><p>O site confere a fila de hora em hora e envia cada vídeo ao YouTube e ao Reels pelo Buffer.</p>';
+	echo '<div class="wrap"><h1>Vídeos da NOVYK</h1><p>O site confere a fila de hora em hora e envia cada vídeo ao YouTube, ao Reels e ao TikTok pelo Buffer.</p>';
 	if ( get_option( 'nvv_erro' ) ) {
 		echo '<div class="notice notice-error"><p>' . esc_html( get_option( 'nvv_erro' ) ) . '</p></div>';
 	}
-	echo '<table class="widefat striped"><thead><tr><th>Vídeo</th><th>Data</th><th>YouTube</th><th>Instagram</th></tr></thead><tbody>';
+	echo '<table class="widefat striped"><thead><tr><th>Vídeo</th><th>Data</th><th>YouTube</th><th>Instagram</th><th>TikTok</th></tr></thead><tbody>';
 	foreach ( is_wp_error( $fila ) ? array() : $fila as $v ) {
 		echo '<tr><td>' . esc_html( $v['titulo'] ) . '</td><td>' . esc_html( wp_date( 'd/m/Y H:i', strtotime( $v['quando'] ) ) ) . '</td>';
-		foreach ( array( 'youtube', 'instagram' ) as $s ) {
+		foreach ( array( 'youtube', 'instagram', 'tiktok' ) as $s ) {
+			if ( ! in_array( $s, (array) ( $v['canais'] ?? array( 'youtube', 'instagram' ) ), true ) ) {
+				echo '<td>-</td>';
+				continue;
+			}
 			$e = $est[ $v['id'] ][ $s ] ?? array();
 			$t = ! empty( $e['erro'] ) ? 'Erro: ' . $e['erro'] : ( 'sent' === ( $e['situacao'] ?? '' ) ? 'Publicado' : ( empty( $e['post'] ) ? 'Aguardando' : 'Agendado no Buffer' ) );
 			echo '<td>' . esc_html( $t ) . ( empty( $e['link'] ) ? '' : ' <a href="' . esc_url( $e['link'] ) . '" target="_blank" rel="noopener">ver</a>' ) . '</td>';
