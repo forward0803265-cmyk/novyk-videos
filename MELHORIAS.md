@@ -9,7 +9,8 @@ Como usar: antes de produzir, escolher a primeira melhoria ainda sem marca e apl
 
 ## Lista
 - [x] 006: fotos realistas, abertura da caixa, ficha lado a lado, versão deitada para o YouTube.
-- [ ] Cenário claro de casa (mesa com teclado e planta, poltrona, parede colorida), troca de plano a cada 3 ou 4 segundos e etiqueta com o nome do produto. Fazer já no próximo.
+- [x] 006 v2: apresentador, moldura, etiquetas, música com instrumentos e efeitos nos cortes.
+- [x] Cenário claro de casa (mesa com teclado e planta, poltrona, parede colorida), troca de plano a cada 3 ou 4 segundos e etiqueta com o nome do produto.
 - [ ] Fundo desfocado de verdade (profundidade de campo) e poeira ou marcas leves nas superfícies.
 - [ ] Sons leves combinando com a cena: caixa abrindo, clique do cabo, toque na mesa.
 - [ ] Um trecho com câmera em movimento de verdade (2 a 3 segundos renderizados quadro a quadro, em tamanho menor e ampliado).

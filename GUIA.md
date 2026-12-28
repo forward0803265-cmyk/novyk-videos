@@ -21,6 +21,13 @@
 - Nada pisca mais de 3 vezes por segundo. Trilha original. Nunca colocar senha, chave ou dado pessoal aqui: o repositório é público.
 - Português do Brasil.
 
+## Estilo padrão: estúdio (aprovado como direção em 27/12/2026, base em `producao/estudio/`)
+- `robo.js` e `robo.py`: robô da NOVYK como apresentador, com prateleiras e microfone. Tela cheia (1920 x 1080) na abertura e em um trecho de aviso; janela no canto (480 x 480) no resto. A boca segue `dur.json`.
+- `cena2.py`: fotos em cenário claro de casa (mesa de madeira, planta, teclado, livros, janela). 1760 x 990, 24 amostras, final `L`. Sufixo `_m` faz plano de detalhe. De 6 a 8 fotos por vídeo, com objetos do assunto.
+- `est.js` e `estcap.py`: moldura, título grande, etiquetas presas ao aparelho, barras de comparação, legenda embaixo. Corte a cada 2 a 4 segundos, no tempo da fala (lista `C`).
+- `musica.py`: trilha original com instrumentos (`pip install --no-deps tinysoundfont`). Mudar acordes, andamento e melodia a cada vídeo. `efeitos.py`: som leve nos cortes e nas etiquetas.
+- Para o Reels, adaptar a montagem para 1080 x 1920 com o mesmo estilo.
+
 ## Estilo de referência (pedido do Gustavo em 27/12/2026, à noite)
 Ele gosta do estilo dos canais de lista e comparativo de celular: aparelho em cenário de casa, um produto por vez, ritmo rápido. O que seguir:
 - Cenários claros e variados (mesa de madeira com teclado e planta, poltrona, parede colorida, janela), e não só o fundo escuro. Trocar de plano a cada 3 ou 4 segundos: aberto, detalhe, de lado.

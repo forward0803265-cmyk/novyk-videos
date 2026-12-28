@@ -1,0 +1,1 @@
+for s in dupla caixa tampa cameras cameras_m carga carga_m perto; do python3 cena2.py /home/claude/s/tmp_$s.png 1760 990 24 $s L >/dev/null 2>&1 && mv tmp_$s.png H_$s.png && echo "$s $(date +%T)"; done
