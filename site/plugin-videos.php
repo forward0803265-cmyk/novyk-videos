@@ -125,6 +125,9 @@ function nvv_rodar() {
 		if ( $q > time() + DAY_IN_SECONDS || $q < time() - 3 * DAY_IN_SECONDS ) {
 			continue;
 		}
+		if ( ! empty( $v['enviar_apos'] ) && time() < (int) strtotime( $v['enviar_apos'] ) ) {
+			continue; // Espera o limite diário do YouTube zerar antes de enviar.
+		}
 		$asset = '';
 		foreach ( array( 'youtube', 'instagram', 'tiktok' ) as $s ) {
 			$e = $est[ $v['id'] ][ $s ] ?? array( 'tent' => 0 );
