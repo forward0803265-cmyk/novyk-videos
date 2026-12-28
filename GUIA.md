@@ -1,10 +1,10 @@
 # Como produzir os vídeos (4 por semana)
 
 ## TikTok (28/12/2026, pedido do Gustavo: postar sozinho no YouTube, Instagram e TikTok)
-- O item `-reels` de cada vídeo leva canais ["instagram","tiktok"]. Escrever também `legenda_tiktok`: uma pergunta para comentar, "novyk.com.br/tiktok" por escrito (lá não há link clicável) e quatro ou cinco hashtags.
+- O item `-reels` de cada vídeo leva canais ["instagram","tiktok"]. Escrever também `legenda_tiktok`: uma pergunta para comentar, "novyk.com.br" por escrito (lá não há link clicável) e quatro ou cinco hashtags.
 - Vídeos de curiosidade: id começando com `tk-`, formato "short", em dia sem outro vídeo no YouTube (segunda, quarta ou sábado), sempre em dois itens com o mesmo arquivo: final `-yt`, canais ["youtube"], às 11h de Fortaleza (14:00 UTC), e outro sem esse final, canais ["instagram","tiktok"], às 19h (22:00 UTC). Motivo: o YouTube pelo Buffer recusa vídeo com menos de 24 horas do anterior. Base em `producao/tiktok/`: `base.js` (motor), um `vN.js` por vídeo, `falas.py`, `som.py`, `t.py` (teste e render) e `junta.sh`.
 - O que funcionou em canais do nicho: comparação que faz escolher um lado, título curto e grande no primeiro quadro, "no final eu mostro", legenda de poucas palavras e pergunta no fim. De 30 a 40 segundos. Não copiar visual, texto nem personagem de outro canal.
-- Fechar sempre com novyk.com.br/tiktok na tela.
+- Endereço em todos os vídeos, para todas as redes: só novyk.com.br (pedido do Gustavo em 28/12/2026). Fica escrito no alto do começo ao fim e aparece grande no fim, com a fala.
 
 ## Regras de 27/12/2026 (valem acima do resto deste guia)
 - Quatro vídeos por semana: terça, quinta, sexta e domingo, às 11h de Fortaleza (14:00 UTC). Um por execução.
