@@ -21,7 +21,7 @@
 - Nada pisca mais de 3 vezes por segundo. Trilha original. Nunca colocar senha, chave ou dado pessoal aqui: o repositório é público.
 - Português do Brasil.
 
-## Estilo padrão: estúdio (aprovado como direção em 27/12/2026, base em `producao/estudio/`)
+## Estilo padrão: estúdio (aprovado pelo Gustavo em 27/12/2026: "vamos usar assim"; base em `producao/estudio/`)
 - `robo.js` e `robo.py`: robô da NOVYK como apresentador, com prateleiras e microfone. Tela cheia (1920 x 1080) na abertura e em um trecho de aviso; janela no canto (480 x 480) no resto. A boca segue `dur.json`.
 - `cena2.py`: fotos em cenário claro de casa (mesa de madeira, planta, teclado, livros, janela). 1760 x 990, 24 amostras, final `L`. Sufixo `_m` faz plano de detalhe. De 6 a 8 fotos por vídeo, com objetos do assunto.
 - `est.js` e `estcap.py`: moldura, título grande, etiquetas presas ao aparelho, barras de comparação, legenda embaixo. Corte a cada 2 a 4 segundos, no tempo da fala (lista `C`).
