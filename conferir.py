@@ -26,4 +26,7 @@ for v in F:
 Y=[v['quando'][:10] for v in F if 'youtube' in v['canais']]
 for d in set(Y):
     if Y.count(d)>1:E.append(d+': mais de um video no YouTube no mesmo dia (o Buffer aceita um)')
+T=sorted(datetime.datetime.strptime(v['quando'],'%Y-%m-%dT%H:%M:%SZ') for v in F if 'youtube' in v['canais'] and v['quando']>'2026-12-29')
+for a,b in zip(T,T[1:]):
+    if (b-a).total_seconds()<86400:E.append(f'{b}: menos de 24 horas do video anterior no YouTube')
 print('\n'.join(E) or f'ok: {len(F)} itens');sys.exit(bool(E))
