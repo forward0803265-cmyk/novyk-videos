@@ -1,5 +1,11 @@
 # Como produzir os vídeos (4 por semana)
 
+## YouTube direto e capas (29/12/2026, aprovado pelo Gustavo; vale acima do resto)
+- O YouTube não passa mais pelo Buffer: o site envia direto. O vídeo sobe em até uma hora depois do push, fica privado e o YouTube publica na data de `quando` (até 30 dias antes). Instagram e TikTok seguem pelo Buffer, com até 9 dias de antecedência.
+- Para cancelar depois do push, tirar o item da fila não basta: o vídeo já está programado no YouTube Studio e no Buffer. Avisar o Gustavo disso ao entregar o vídeo.
+- Todo vídeo deitado (regularVideo) leva capa: `capas/<id>.jpg`, 1280 x 720, até 1,9 MB, e o campo `"capa": "capas/<id>.jpg"` no item do YouTube. Shorts não levam.
+- Modelo aprovado: `producao/capa/capa.html` (abrir no Chrome sem tela, 1280 x 720). Robô da NOVYK à esquerda, frase de duas a quatro palavras bem grande à direita com um destaque amarelo, cena do vídeo em moldura branca, "Imagens ilustrativas" e novyk.com.br. Trocar a frase e a cena. A frase não pode prometer o que o vídeo não mostra. Canto inferior direito livre (ali fica o tempo do vídeo). Conferir também em 320 x 180.
+
 ## TikTok (28/12/2026, pedido do Gustavo: postar sozinho no YouTube, Instagram e TikTok)
 - O item `-reels` de cada vídeo leva canais ["instagram","tiktok"]. Escrever também `legenda_tiktok`: uma pergunta para comentar, "novyk.com.br" por escrito (lá não há link clicável) e quatro ou cinco hashtags.
 - Vídeos de curiosidade: id começando com `tk-`, formato "short", em dia sem outro vídeo no YouTube (segunda, quarta ou sábado), sempre em dois itens com o mesmo arquivo: final `-yt`, canais ["youtube"], às 11h de Fortaleza (14:00 UTC), e outro sem esse final, canais ["instagram","tiktok"], às 19h (22:00 UTC). Motivo: o YouTube pelo Buffer recusa vídeo com menos de 24 horas do anterior. Base em `producao/tiktok/`: `base.js` (motor), um `vN.js` por vídeo, `falas.py`, `som.py`, `t.py` (teste e render) e `junta.sh`.

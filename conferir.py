@@ -21,6 +21,8 @@ for v in F:
         if 'comiss' not in d:E.append(i+': falta o aviso de comissao')
         if len(d)>4500:E.append(i+': descricao longa')
         if '<' in d or '>' in d:E.append(i+': descricao com sinal proibido')
+    if 'youtube' in v['canais'] and v['formato']=='regularVideo' and v['quando']>'2026-12-30' and not v.get('capa'):E.append(i+': falta a capa (campo capa)')
+    if v.get('capa') and (not re.fullmatch(r'capas/[a-z0-9-]+\.jpg',v['capa']) or not os.path.exists(v['capa']) or os.path.getsize(v['capa'])>1900000):E.append(i+': capa invalida, ausente ou acima de 1,9 MB')
     if 'instagram' in v['canais'] and 'tiktok' not in v['canais'] and v['quando']>'2026-12-29':E.append(i+': falta o tiktok nos canais (todo video vai para YouTube, Instagram e TikTok)')
     if 'tiktok' in v['canais'] and len(v.get('legenda_tiktok') or v.get('legenda_reels',''))>2100:E.append(i+': legenda do TikTok longa')
     if 'instagram' in v['canais'] and len(v.get('legenda_reels',''))>2100:E.append(i+': legenda longa')
