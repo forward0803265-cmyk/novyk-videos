@@ -12,7 +12,7 @@ for v in F:
     datetime.datetime.strptime(v['quando'],'%Y-%m-%dT%H:%M:%SZ')
     d=v.get('descricao','')
     if 'youtube' in v['canais'] and i.startswith('tk-'):
-        if v['formato']!='short' or 'https://novyk.com.br/' not in d:E.append(i+': Shorts de curiosidade precisa ser short e ter o link do site')
+        if v['formato']!='short' or 'novyk.com.br\nLink clicável no perfil do canal.' not in d:E.append(i+': Shorts de curiosidade precisa ser short e ter novyk.com.br + Link clicável no perfil do canal')
     elif 'youtube' in v['canais'] and not i.startswith('001-'):
         if v['formato']!='regularVideo':E.append(i+': no YouTube o formato e regularVideo (deitado)')
         if not re.search(r'amazon\.com\.br/\S*tag=hostinger00ae-20|link\.amazon/',d):E.append(i+': falta link de afiliado da Amazon')
