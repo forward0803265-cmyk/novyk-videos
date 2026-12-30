@@ -1,12 +1,12 @@
 # Trilha original (composição própria) tocada com banco de instrumentos General MIDI. Uso: python3 musica.py -> mix2.wav, trilha.wav
 import sys,os
-V=int(sys.argv[1]);os.chdir(f'v{V}')
+V=int(sys.argv[1]);os.chdir(f'{os.environ.get("PRE","v")}{V}')
 import numpy as np,json,soundfile as sf,tinysoundfont as T,random
 from scipy.signal import resample_poly,butter,sosfilt,fftconvolve
-random.seed(V*13);rng=np.random.default_rng(V*13);sr=48000
+sd=V*13+(500 if os.environ.get('PRE')=='w' else 0);random.seed(sd);rng=np.random.default_rng(sd);sr=48000
 D=json.load(open('dur.json'))['dur'];st=[];a=0
 for i,d in enumerate(D): st.append(a);a+=d+.1+(1.5 if i==len(D)-1 else .16)
-N=int(a*sr);bpm=(116,112,120,110)[V-1];TR=(0,3,-2,5)[V-1];b=60/bpm;bar=4*b;nb=int(np.ceil(a/bar))
+N=int(a*sr);bpm=((116,112,120,110) if sd<500 else (118,108,122,114))[V-1];TR=((0,3,-2,5) if sd<500 else (2,-1,4,-3))[V-1];b=60/bpm;bar=4*b;nb=int(np.ceil(a/bar))
 P=[[([57,60,64,67],45),([53,57,60,64],41),([48,55,59,64],48),([55,59,62,66],43)],[([50,57,60,65],50),([46,53,57,62],46),([53,57,60,64],41),([48,55,58,64],48)],[([57,60,64,69],45),([55,59,62,67],43),([53,57,60,65],41),([52,55,59,64],40)],[([52,55,59,62],40),([48,55,59,64],48),([55,59,62,66],43),([50,57,60,66],50)]][V-1]
 C=[([p+TR for p in c],b+TR) for c,b in P]
 G={'ep':(4,0),'baixo':(33,1),'pad':(89,2),'guit':(28,3),'mel':(11,4),'bat':(0,9)}
