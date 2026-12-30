@@ -70,3 +70,6 @@ Para cancelar um vídeo antes de sair, tirar o item da fila mais de 24 horas ant
 
 ## Imagens reais (pedido do Gustavo em 30/12/2026)
 - Preferir fotos reais do aparelho: fotos do próprio Gustavo ou fotos com licença livre para uso comercial (CC0, CC BY), com autor e licença na descrição. Conferir se a foto é do modelo certo. A regra sobre imagem de fabricante, loja ou outro canal continua valendo.
+- **Padrão de todos os vídeos em pé a partir de 30/12/2026** (o Gustavo pediu "fotos reais em momentos curtos, bem profissional"): alternar foto real e 3D, cada foto de 1 a 2 segundos, de 5 a 8 fotos por vídeo, com aproximação lenta e corte com clarão curto. O 3D fica para o que não tem foto livre, para comparar e para o robô no fim. Modelo: `producao/tiktok/w5.js` (função `corte`) e fotos em `w5-foto/`.
+- Fontes: Pexels (uso comercial livre, sem crédito obrigatório) e Wikimedia só com CC0, domínio público ou CC BY (crédito na tela e na descrição). Não usar CC BY-SA. A foto precisa ser do objeto certo; se mostrar outro modelo, não usar.
+- As fotos são capturadas pela tela do Chrome do Gustavo, em partes, e montadas; a sessão na nuvem não baixa desses sites. Tarefa sem Chrome: usar só 3D ou fotos já guardadas no projeto.
