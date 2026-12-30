@@ -1,4 +1,4 @@
-import {T,S,M,add,box,cyl,sph,G,em,cl,ss,io,bk,mix,V,tex,face,cenario,robo,rob,celular,cabo,run,mira,proj,titulo,tag,selo,endereco,U,F,W} from './base.js';
+window.ROT='Imagens ilustrativas, vídeo feito com IA';window.CUTS={"0": [[0, "4346898", 0.5, 0.62, 1.05, 1.2], [1.35, 0]], "1": [[0, "7851798", 0.45, 0.6, 1.0, 1.15], [2.3, 0]], "2": [[0, "12166792", 0.55, 0.4, 1.0, 1.12], [1.5, 0]], "3": [[0, "19041517", 0.4, 0.55, 1.0, 1.12], [1.3, 0]], "4": [[0, "13570138", 0.5, 0.5, 1.6, 1.8], [1.4, 0]], "5": [[0, "38902577", 0.55, 0.4, 1.0, 1.12], [1.95, 0]], "6": [[0, "4346898", 0.5, 0.72, 1.5, 1.65], [1.5, 0]]};/*F*/import {T,S,M,add,box,cyl,sph,G,em,cl,ss,io,bk,mix,V,tex,face,cenario,robo,rob,celular,cabo,run,mira,proj,titulo,tag,selo,endereco,U,F,W} from './base.js';
 cenario('#12b5a6','#06405a','#c08a5c');
 const ph=celular('#ff5d73');const chip=box(.02,.26,.05,'#d9dee9',.41,.25,.01,ph,.008);
 const tela=(c,w,h,on,f)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,on?'#2f6bf0':'#070a14');g.addColorStop(1,on?'#7b3ff2':'#0c1120');c.fillStyle=g;c.fillRect(0,0,w,h);f&&f(c,w,h)};

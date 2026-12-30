@@ -1,4 +1,4 @@
-import {T,S,M,add,box,cyl,sph,G,em,cl,ss,io,bk,mix,V,tex,face,cenario,robo,rob,celular,run,mira,proj,titulo,tag,selo,endereco,U,F,W} from './base.js';
+window.ROT='Imagens ilustrativas, vídeo feito com IA';window.CUTS={"0": [[0, "27977986", 0.45, 0.78, 1.4, 1.55], [1.2, 0]], "2": [[0, "27977986", 0.6, 0.78, 1.1, 1.25], [1.6, 0]], "3": [[0, 0], [2.85, "4549408", 0.48, 0.45, 1.1, 1.22]], "5": [[0, "30277522", 0.5, 0.5, 1.0, 1.1], [2.3, "7047012", 0.6, 0.38, 1.1, 1.25], [3.5, 0]], "6": [[0, "7047012", 0.65, 0.38, 1.5, 1.65], [1.4, 0]]};/*F*/import {T,S,M,add,box,cyl,sph,G,em,cl,ss,io,bk,mix,V,tex,face,cenario,robo,rob,celular,run,mira,proj,titulo,tag,selo,endereco,U,F,W} from './base.js';
 cenario('#e0245e','#4a0626','#5d4032');
 const ph=celular('#ffd21f');
 const cubo=(c,o=1)=>{const g=G();g.m=new T.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:.6,transparent:o<1,opacity:o});box(.44,.44,.44,g.m,0,0,0,g,.07);const t=tex(256,256,x=>{x.textAlign='center';x.fillStyle='#fff';x.font='900 130px Poppins';x.fillText('1',128,150);x.font='800 60px Poppins';x.fillText('GB',128,215)});face(.4,.4,t,0,0,.224,g,{opacity:o<1?.7:1});return g};

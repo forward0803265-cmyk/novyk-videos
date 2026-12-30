@@ -1,4 +1,4 @@
-import {T,S,M,add,box,cyl,sph,G,em,cl,ss,io,bk,mix,V,tex,face,cenario,robo,rob,celular,run,mira,proj,titulo,tag,selo,endereco,U,F,W} from './base.js';
+window.ROT='Imagens ilustrativas, vídeo feito com IA';window.CUTS={"0": [[0, "14770615", 0.52, 0.45, 1.0, 1.12], [1.7, 0]], "1": [[0, "30277522", 0.5, 0.45, 1.0, 1.12], [1.6, 0]], "2": [[0, "30277522", 0.45, 0.52, 1.6, 1.8], [1.7, 0]], "3": [[0, "4549408", 0.48, 0.5, 1.0, 1.12], [1.8, 0]], "4": [[0, 0], [2.25, "13069979", 0.52, 0.5, 1.0, 1.12, "1 h em 4K \u2248 20 GB"]], "5": [[0, "14936241", 0.5, 0.5, 1.0, 1.15], [1.7, 0]], "6": [[0, "4549408", 0.48, 0.45, 1.5, 1.65], [1.4, 0]]};/*F*/import {T,S,M,add,box,cyl,sph,G,em,cl,ss,io,bk,mix,V,tex,face,cenario,robo,rob,celular,run,mira,proj,titulo,tag,selo,endereco,U,F,W} from './base.js';
 cenario('#ff8a1f','#7a1f06','#6b4430');
 const ph=celular('#0a1433');
 // pote de blocos: 32 blocos = 128
