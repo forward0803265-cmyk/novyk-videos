@@ -6,7 +6,7 @@ def page(p,v):
     for w in(500,700,800,900):
         d=base64.b64encode(open(f'node_modules/@fontsource/poppins/files/poppins-latin-{w}-normal.woff2','rb').read()).decode()
         g.evaluate("async([d,w])=>{const f=new FontFace('Poppins','url(data:font/woff2;base64,'+d+')',{weight:w});await f.load();document.fonts.add(f)}",[d,str(w)])
-    g.evaluate('d=>{window.DUR=d}',json.load(open(f'{v}/dur.json')));g.add_script_tag(path=f'{v}/out.js');return g
+    g.evaluate('d=>{window.DUR=d}',json.load(open(f'{v}/dur.json')));[g.evaluate("async([n,d])=>{const i=new Image();i.src='data:image/jpeg;base64,'+d;await i.decode();(window.FOTO=window.FOTO||{})[n]=i}",[n[:-4],base64.b64encode(open(f'{v}/foto/{n}','rb').read()).decode()]) for n in (os.listdir(f'{v}/foto') if os.path.isdir(f'{v}/foto') else [])];g.add_script_tag(path=f'{v}/out.js');return g
 def shot(g,t):return base64.b64decode(g.evaluate('t=>jpg(t)',t)[23:])
 if __name__=='__main__':
     v=sys.argv[1]

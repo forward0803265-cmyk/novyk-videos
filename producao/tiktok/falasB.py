@@ -32,7 +32,14 @@ V={
 ("Só que ele é bem mais lento. Não deixa o celular mais rápido, e ainda ocupa seu espaço.","Só que ele é bem mais lento. Não deixa o celular mais rápido, e ainda ocupa seu espaço."),
 ("Na hora de comparar, procure: RAM física. O número que vale é esse.","Na hora de comparar, procure: rã física. O número que vale é esse."),
 ("Para mensagem e vídeo, 4 dá conta. Para jogo pesado, procure 8 de verdade.","Para mensagem e vídeo, quatro dá conta. Para jogo pesado, procure oito de verdade."),
-("Você já caiu nessa? Comenta! O guia completo está no site: "+U[0],"Você já caiu nessa? Comenta! O guia completo está no site: "+U[1]+".")]}
+("Você já caiu nessa? Comenta! O guia completo está no site: "+U[0],"Você já caiu nessa? Comenta! O guia completo está no site: "+U[1]+".")],
+'w5':[
+("Internet de satélite ligada num power bank. Quantas horas você acha que dura?","Internet de satélite, ligada num páuer bénk. Quantas horas você acha que dura?"),
+("A Starlink Mini gasta de 20 a 40 watts. Mas tem uma pegadinha no final.","A istárlinc míni gasta de vinte a quarenta uóts. Mas tem uma pegadinha no final."),
+("Num power bank de 20 mil, dá umas 2 horas.","Num páuer bénk de vinte mil, dá umas duas horas."),
+("Numa bateria estacionária de 100 ampères, umas 17 horas.","Numa bateria estacionária de cem ampéres, umas dezessete horas."),
+("A pegadinha: o power bank precisa ter saída de 100 watts. Com um de 65, ela não funciona.","A pegadinha: o páuer bénk precisa ter saída de cem uóts. Com um de sessenta e cinco, ela não funciona."),
+("Qual bateria você tem? Comenta! Calcule a sua de graça no site: "+U[0],"Qual bateria você tem? Comenta! Calcule a sua de graça no site: "+U[1]+".")]}
 json.dump({k:[a for a,_ in v] for k,v in V.items()},open('textoB.json','w'),ensure_ascii=False)
 k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
 for v in (sys.argv[1:] or V):
