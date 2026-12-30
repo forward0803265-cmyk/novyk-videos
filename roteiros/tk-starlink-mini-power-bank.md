@@ -1,5 +1,5 @@
 # Short: Starlink Mini no power bank, quanto tempo dura?
-Roteiro aprovado pelo Gustavo em 30/12/2026. O Gustavo não tem fotos da Mini (30/12): antena em 3D (producao/tiktok/w5.js) e fotos reais do power bank e da bateria. Faltam os dois arquivos em w5/foto/pb.jpg e w5/foto/bat.jpg. Mostrar o vídeo antes de pôr na fila; data sugerida 18/01/2027.
+Roteiro aprovado pelo Gustavo em 30/12/2026. O Gustavo não tem fotos da Mini (30/12): antena em 3D (producao/tiktok/w5.js) e fotos reais do power bank e da bateria. Vídeo pronto e enviado ao Gustavo em 30/12 (fotos em producao/tiktok/w5-foto). Pôr na fila só depois da aprovação dele; data sugerida 18/01/2027.
 
 Fonte dos números: https://novyk.com.br/starlink-mini-consumo-watts-bateria-12v/ (cálculo a 30 W com 15% de perda; escrever "cálculo, não teste" na tela).
 
