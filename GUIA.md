@@ -67,3 +67,6 @@ Ele gosta do estilo dos canais de lista e comparativo de celular: aparelho em ce
 
 O site lê a fila de hora em hora e manda ao Buffer o que vence nas próximas 24 horas. Situação: WordPress, Fila do Instagram, Vídeos.
 Para cancelar um vídeo antes de sair, tirar o item da fila mais de 24 horas antes da data.
+
+## Imagens reais (pedido do Gustavo em 30/12/2026)
+- Preferir fotos reais do aparelho: fotos do próprio Gustavo ou fotos com licença livre para uso comercial (CC0, CC BY), com autor e licença na descrição. Conferir se a foto é do modelo certo. A regra sobre imagem de fabricante, loja ou outro canal continua valendo.
